@@ -103,6 +103,86 @@ const feedItems = <FeedItem>[
     question: 'O que a diversidade indígena evidencia?',
     options: ['A existência de uma única cultura', 'A presença de diferentes sociedades e histórias', 'A ausência de organização social'], correct: 1,
   ),
+  FeedItem(
+    tag: 'ÁFRICA MEDIEVAL',
+    title: 'Mansa Musa: o homem que impressionou o mundo?',
+    subtitle: 'O governante do Mali transformou a riqueza de seu império em poder político e cultural.',
+    period: 'IDADE MÉDIA · ÁFRICA',
+    colors: [Color(0xFFB58A42), Color(0xFF49302E)],
+    symbol: Icons.workspace_premium_rounded,
+    fact: 'Mansa Musa governou o Império do Mali no século XIV. Seu poder estava ligado, entre outros fatores, ao controle de importantes áreas produtoras de ouro e às rotas comerciais transaarianas. Sua peregrinação a Meca, em 1324, tornou-se conhecida em relatos históricos e ajudou a projetar a imagem do Mali em outras regiões. O império também foi importante para o desenvolvimento de centros de estudo e comércio, como Tombuctu.',
+    question: 'Qual fator contribuiu para a riqueza e a influência do Império do Mali?',
+    options: [
+      'O controle de rotas comerciais e áreas produtoras de ouro',
+      'A exploração de minas de prata na América',
+      'O domínio das rotas marítimas do Atlântico'
+    ],
+    correct: 0,
+  ),
+  FeedItem(
+    tag: 'CONEXÕES GLOBAIS',
+    title: 'A Rota da Seda era apenas uma estrada?',
+    subtitle: 'Uma rede de caminhos conectava sociedades muito diferentes.',
+    period: 'ANTIGUIDADE E IDADE MÉDIA · ÁSIA',
+    colors: [Color(0xFF527C9B), Color(0xFF292B50)],
+    symbol: Icons.route_rounded,
+    fact: 'A expressão Rota da Seda designa uma rede de caminhos terrestres e marítimos que conectava regiões da Ásia, África e Europa. Por essas rotas circulavam seda, especiarias, metais, técnicas, religiões e conhecimentos. Não existia uma única estrada contínua nem um sistema controlado por um só Estado. Diferentes povos e comerciantes participaram dessas conexões ao longo dos séculos.',
+    question: 'O que circulava pelas redes comerciais da Rota da Seda?',
+    options: [
+      'Somente tecidos e objetos de luxo',
+      'Mercadorias, ideias, técnicas e religiões',
+      'Apenas exércitos e autoridades imperiais'
+    ],
+    correct: 1,
+  ),
+  FeedItem(
+    tag: 'REVOLUÇÕES ATLÂNTICAS',
+    title: 'A revolução que derrotou a escravidão colonial',
+    subtitle: 'No Haiti, pessoas escravizadas protagonizaram uma revolução que mudou a história.',
+    period: 'IDADE CONTEMPORÂNEA · CARIBE',
+    colors: [Color(0xFF9B535B), Color(0xFF38253F)],
+    symbol: Icons.public_rounded,
+    fact: 'A Revolução Haitiana começou em 1791, na colônia francesa de Saint-Domingue. Foi conduzida principalmente por pessoas escravizadas e contou com diferentes grupos sociais e políticos. Após uma longa guerra, o Haiti declarou sua independência em 1804. Foi a primeira república negra independente e a primeira nação formada a partir de uma revolução vitoriosa de pessoas escravizadas contra a ordem colonial escravista.',
+    question: 'Qual foi um dos resultados centrais da Revolução Haitiana?',
+    options: [
+      'A manutenção do domínio colonial francês',
+      'A independência e o fim da escravidão na nova nação',
+      'A restauração da monarquia espanhola'
+    ],
+    correct: 1,
+  ),
+  FeedItem(
+    tag: 'AMÉRICA PRÉ-COLOMBIANA',
+    title: 'Como os incas administravam um império tão extenso?',
+    subtitle: 'Estradas, depósitos e trabalho coletivo ajudavam a conectar os Andes.',
+    period: 'AMÉRICA · ANDES',
+    colors: [Color(0xFF64866D), Color(0xFF283E3C)],
+    symbol: Icons.landscape_rounded,
+    fact: 'O Império Inca, conhecido como Tawantinsuyu, organizou uma extensa rede de estradas pelos Andes. Centros administrativos, depósitos de alimentos e sistemas de comunicação ajudavam a integrar diferentes regiões. Os incas utilizavam os quipus, conjuntos de cordões com nós, para registrar informações numéricas e administrativas. A organização do trabalho coletivo também era fundamental para o funcionamento do Estado.',
+    question: 'Qual recurso era utilizado pelos incas para registrar informações?',
+    options: [
+      'Os quipus, feitos de cordões e nós',
+      'O alfabeto latino',
+      'As moedas de papel'
+    ],
+    correct: 0,
+  ),
+  FeedItem(
+    tag: 'REVOLUÇÃO INDUSTRIAL',
+    title: 'Quando as máquinas mudaram o ritmo da vida',
+    subtitle: 'A industrialização transformou o trabalho, as cidades e as relações sociais.',
+    period: 'IDADE CONTEMPORÂNEA · EUROPA',
+    colors: [Color(0xFF777B87), Color(0xFF30313F)],
+    symbol: Icons.factory_rounded,
+    fact: 'A Revolução Industrial teve início na Grã-Bretanha, na segunda metade do século XVIII. A mecanização da produção, o uso crescente de energia a vapor e a expansão das fábricas modificaram profundamente a economia e as relações de trabalho. A industrialização também estimulou a urbanização e contribuiu para a formação de uma classe operária submetida, em muitos casos, a jornadas extensas e condições precárias.',
+    question: 'Uma transformação importante provocada pela industrialização foi:',
+    options: [
+      'O desaparecimento imediato do trabalho agrícola',
+      'A expansão das fábricas e do trabalho assalariado industrial',
+      'O fim das desigualdades sociais'
+    ],
+    correct: 1,
+  ),
 ];
 
 class HomeFeed extends StatefulWidget {
