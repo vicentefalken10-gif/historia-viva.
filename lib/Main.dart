@@ -77,7 +77,12 @@ class HomeFeed extends StatelessWidget {
           style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 20),
-        ...feedItems.map((item) => FeedCard(item: item)),
+        ...feedItems.asMap().entries.map(
+  (entry) => FeedCard(
+    item: entry.value,
+    index: entry.key,
+  ),
+),
       ],
     );
   }
