@@ -81,6 +81,7 @@ class HomeFeed extends StatelessWidget {
   (entry) => FeedCard(
     item: entry.value,
     index: entry.key,
+    isLiked: false,
   ),
 ),
       ],
