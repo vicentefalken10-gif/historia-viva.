@@ -54,6 +54,34 @@ class _MainShellState extends State<MainShell> {
       );
 }
 
+class HomeFeed extends StatelessWidget {
+  const HomeFeed({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 24, 16, 100),
+      children: [
+        const Text(
+          'HISTÓRIA VIVA',
+          style: TextStyle(
+            color: purple,
+            fontSize: 13,
+            fontWeight: FontWeight.bold,
+            letterSpacing: 2,
+          ),
+        ),
+        const SizedBox(height: 8),
+        const Text(
+          'O passado está mais vivo do que você imagina.',
+          style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
+        ),
+        const SizedBox(height: 20),
+        ...feedItems.map((item) => FeedCard(item: item)),
+      ],
+    );
+  }
+}
 class FeedItem {
   final String tag, title, subtitle, period, fact, question;
   final List<Color> colors;
