@@ -54,36 +54,68 @@ class _MainShellState extends State<MainShell> {
       );
 }
 
-class HomeFeed extends StatelessWidget {
+class HomeFeed extends StatefulWidget {
   const HomeFeed({super.key});
+
+  @override
+  State<HomeFeed> createState() => _HomeFeedState();
+}
+
+class _HomeFeedState extends State<HomeFeed> {
+  final Set<int> liked = {};
+  final Set<int> saved = {};
 
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 24, 16, 100),
+      padding: const EdgeInsets.fromLTRB(0, 24, 0, 100),
       children: [
-        const Text(
-          'HISTÓRIA VIVA',
-          style: TextStyle(
-            color: purple,
-            fontSize: 13,
-            fontWeight: FontWeight.bold,
-            letterSpacing: 2,
+        const Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'HISTÓRIA VIVA',
+                style: TextStyle(
+                  color: purple,
+                  fontSize: 13,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 2,
+                ),
+              ),
+              SizedBox(height: 8),
+              Text(
+                'O passado está mais vivo do que você imagina.',
+                style: TextStyle(
+                  fontSize: 25,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              SizedBox(height: 24),
+            ],
           ),
         ),
-        const SizedBox(height: 8),
-        const Text(
-          'O passado está mais vivo do que você imagina.',
-          style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 20),
-        ...feedItems.asMap().entries.map(
-  (entry) => FeedCard(
-    item: entry.value,
-    index: entry.key,
-    isLiked: false,
-  ),
-),
+        ...feedItems.asMap().entries.map((entry) {
+          final index = entry.key;
+
+          return FeedCard(
+            item: entry.value,
+            index: index,
+            isLiked: liked.contains(index),
+            isSaved: saved.contains(index),
+            onLike: () {
+              setState(() {
+                if (!liked.add(index)) liked.remove(index);
+              });
+            },
+            onSave: () {
+              setState(() {
+                if (!saved.add(index)) saved.remove(index);
+              });
+            },
+          );
+        }),
       ],
     );
   }
