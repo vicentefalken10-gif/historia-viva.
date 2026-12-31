@@ -8,6 +8,7 @@ const purple = Color(0xFF9B83FF);
 const coral = Color(0xFFFF806B);
 const gold = Color(0xFFFFCC70);
 const muted = Color(0xFFB9B8C7);
+const mint = Color(0xFF83D8B0);
 
 class HistoriaVivaApp extends StatelessWidget {
   const HistoriaVivaApp({super.key});
