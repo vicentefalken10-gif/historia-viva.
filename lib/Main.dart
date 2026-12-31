@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_3d_controller/flutter_3d_controller.dart';
 
 void main() => runApp(const HistoriaVivaApp());
 
@@ -120,6 +121,202 @@ class _HomeFeedState extends State<HomeFeed> {
     );
   }
 }
+
+class Egypt3DScene extends StatefulWidget {
+  const Egypt3DScene({super.key});
+
+  @override
+  State<Egypt3DScene> createState() => _Egypt3DSceneState();
+}
+
+class _Egypt3DSceneState extends State<Egypt3DScene> {
+  final Flutter3DController controller = Flutter3DController();
+  bool loaded = false;
+  bool playing = true;
+
+  static const modelUrl =
+      'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CesiumMan/glTF-Binary/CesiumMan.glb';
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFF17131B),
+      appBar: AppBar(
+        backgroundColor: const Color(0xFF17131B),
+        foregroundColor: Colors.white,
+        title: const Text('EGITO ANTIGO'),
+      ),
+      body: Column(
+        children: [
+          Expanded(
+            flex: 5,
+            child: Stack(
+              children: [
+                Container(
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Color(0xFF392B35),
+                        Color(0xFFCE8750),
+                        Color(0xFFEDB66D),
+                      ],
+                    ),
+                  ),
+                ),
+                Positioned(
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  height: 180,
+                  child: CustomPaint(
+                    painter: _EgyptPyramidPainter(),
+                  ),
+                ),
+                Flutter3DViewer(
+                  controller: controller,
+                  src: modelUrl,
+                  activeGestureInterceptor: true,
+                  enableTouch: true,
+                  progressBarColor: const Color(0xFFFFCC70),
+                  onLoad: (address) {
+                    setState(() => loaded = true);
+                    controller.playAnimation();
+                  },
+                  onError: (error) {
+                    debugPrint('Erro 3D: $error');
+                  },
+                ),
+                if (!loaded)
+                  const Positioned(
+                    bottom: 16,
+                    left: 0,
+                    right: 0,
+                    child: Text(
+                      'CARREGANDO PERSONAGEM 3D...',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(20),
+            color: const Color(0xFF211C27),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'UMA OBRA GIGANTESCA',
+                  style: TextStyle(
+                    color: Color(0xFFFFCC70),
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 2,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Como os antigos egípcios construíram as pirâmides?',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 21,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    IconButton(
+                      onPressed: () {
+                        controller.playAnimation();
+                        setState(() => playing = true);
+                      },
+                      icon: const Icon(
+                        Icons.play_arrow,
+                        color: Colors.white,
+                        size: 30,
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () {
+                        controller.pauseAnimation();
+                        setState(() => playing = false);
+                      },
+                      icon: const Icon(
+                        Icons.pause,
+                        color: Colors.white,
+                        size: 30,
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () {
+                        controller.resetCameraOrbit();
+                      },
+                      icon: const Icon(
+                        Icons.refresh,
+                        color: Colors.white,
+                        size: 28,
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () {
+                        controller.startRotation(rotationSpeed: 20);
+                      },
+                      icon: const Icon(
+                        Icons.threed_rotation,
+                        color: Colors.white,
+                        size: 28,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Arraste o personagem para observar de diferentes ângulos.',
+                  style: TextStyle(color: Colors.white70),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _EgyptPyramidPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final sand = Paint()..color = const Color(0xFFD9A35D);
+    final shadow = Paint()..color = const Color(0xFF9D603F);
+
+    final first = Path()
+      ..moveTo(size.width * 0.05, size.height)
+      ..lineTo(size.width * 0.35, size.height * 0.12)
+      ..lineTo(size.width * 0.65, size.height)
+      ..close();
+
+    final second = Path()
+      ..moveTo(size.width * 0.48, size.height)
+      ..lineTo(size.width * 0.75, size.height * 0.30)
+      ..lineTo(size.width, size.height)
+      ..close();
+
+    canvas.drawPath(first, sand);
+    canvas.drawPath(second, shadow);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
 class FeedItem {
   final String tag, title, subtitle, period, fact, question;
   final List<Color> colors;
