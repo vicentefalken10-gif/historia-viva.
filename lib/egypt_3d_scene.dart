@@ -60,6 +60,86 @@ class _Egypt3DSceneState extends State<Egypt3DScene>
     }
   }
 
+  void _showStages() {
+    final stages = <Map<String, String>>[
+      {
+        'title': '1. Planejamento',
+        'body': 'A obra exigia administração de recursos, medição, conhecimento técnico e coordenação de equipes. Não foi um empreendimento improvisado.'
+      },
+      {
+        'title': '2. Transporte',
+        'body': 'O Nilo e seus canais eram fundamentais para a circulação. Papiros administrativos encontrados em Wadi al-Jarf registram o transporte de calcário destinado à pirâmide de Quéops.'
+      },
+      {
+        'title': '3. Construção',
+        'body': 'Diferentes trabalhadores realizavam tarefas de extração, preparação, transporte e assentamento de pedras. As evidências revelam organização e especialização.'
+      },
+    ];
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: const Color(0xFF211F2B),
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      builder: (sheetContext) => Padding(
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Text('COMO UMA PIRÂMIDE ERA CONSTRUÍDA?', style: TextStyle(color: gold, fontSize: 11, fontWeight: FontWeight.w900, letterSpacing: 1.2)),
+          const SizedBox(height: 12),
+          ...stages.map((stage) => Container(
+            margin: const EdgeInsets.only(bottom: 9), padding: const EdgeInsets.all(13),
+            decoration: BoxDecoration(color: const Color(0xFF302B42), borderRadius: BorderRadius.circular(14)),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(stage['title']!, style: const TextStyle(color: gold, fontWeight: FontWeight.w900, fontSize: 13)),
+              const SizedBox(height: 5),
+              Text(stage['body']!, style: const TextStyle(color: Colors.white, height: 1.45, fontSize: 12)),
+            ]),
+          )),
+          SizedBox(width: double.infinity, child: FilledButton(onPressed: () => Navigator.pop(sheetContext), child: const Text('Continuar'))),
+        ]),
+      ),
+    );
+  }
+
+  void _showChallenge() {
+    int? selected;
+    bool checked = false;
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: const Color(0xFF211F2B),
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      builder: (sheetContext) => StatefulBuilder(
+        builder: (context, updateSheet) => Padding(
+          padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Text('DESAFIO DE INVESTIGAÇÃO', style: TextStyle(color: gold, fontSize: 11, fontWeight: FontWeight.w900, letterSpacing: 1.2)),
+            const SizedBox(height: 10),
+            const Text('O que os vestígios arqueológicos de Gizé permitem afirmar?', style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w800, height: 1.3)),
+            const SizedBox(height: 8),
+            ...[
+              'Que todos os trabalhadores tinham a mesma condição social.',
+              'Que havia organização do trabalho e diferentes atividades.',
+              'Que as pirâmides foram construídas sem planejamento.',
+            ].asMap().entries.map((entry) => RadioListTile<int>(
+              value: entry.key, groupValue: selected, dense: true, contentPadding: EdgeInsets.zero,
+              onChanged: checked ? null : (value) => updateSheet(() => selected = value),
+              title: Text(entry.value, style: const TextStyle(color: Colors.white, fontSize: 12, height: 1.3)),
+            )),
+            if (checked)
+              const Padding(
+                padding: EdgeInsets.only(bottom: 10),
+                child: Text('A melhor resposta é a segunda. Os vestígios indicam organização e diversidade de tarefas, mas não permitem generalizar a condição de todos os trabalhadores.', style: TextStyle(color: Color(0xFF83D8B0), fontSize: 12, height: 1.45, fontWeight: FontWeight.w600)),
+              ),
+            SizedBox(width: double.infinity, child: FilledButton(
+              onPressed: selected == null || checked ? null : () => updateSheet(() => checked = true),
+              child: const Text('Conferir resposta'),
+            )),
+          ]),
+        ),
+      ),
+    );
+  }
+
   void _showDiscovery(String title, String body) {
     showModalBottomSheet<void>(
       context: context,
@@ -233,6 +313,22 @@ class _Egypt3DSceneState extends State<Egypt3DScene>
                       _discoveryChip('Rio Nilo', Icons.water_rounded, () => _showDiscovery('O rio Nilo', 'O Nilo foi fundamental para a agricultura, o transporte e a comunicação. O rio e seus canais integravam a paisagem econômica e política do Egito antigo.')),
                     ],
                   ),
+                  const SizedBox(height: 10),
+                  Row(children: [
+                    Expanded(child: OutlinedButton.icon(
+                      onPressed: _showStages,
+                      icon: const Icon(Icons.account_tree_rounded, size: 16),
+                      label: const Text('Etapas da obra', style: TextStyle(fontSize: 10)),
+                      style: OutlinedButton.styleFrom(foregroundColor: gold, side: const BorderSide(color: Color(0xFF665638)), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+                    )),
+                    const SizedBox(width: 8),
+                    Expanded(child: FilledButton.tonalIcon(
+                      onPressed: _showChallenge,
+                      icon: const Icon(Icons.quiz_rounded, size: 16),
+                      label: const Text('Desafio', style: TextStyle(fontSize: 10)),
+                      style: FilledButton.styleFrom(foregroundColor: Colors.white, backgroundColor: const Color(0xFF39304F), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+                    )),
+                  ]),
                   const SizedBox(height: 10),
                   const Text('Protótipo técnico: personagem de demonstração Cesium Man, de Cesium, licenciado sob CC BY 4.0; não é uma reconstituição de um trabalhador egípcio.', style: TextStyle(color: Color(0xFF858193), fontSize: 9, height: 1.35)),
                 ],
